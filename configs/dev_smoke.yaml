@@ -1,0 +1,7 @@
+experiment_name: "smoke_audit_v0"
+seed: 42
+baseline_model: "baseline_v1"
+candidate_model: "agent_v2"
+n_bootstrap: 500
+alpha: 0.05
+sql_contract: "sql/01_dedup_and_pair.sql"
