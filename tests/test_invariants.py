@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from dataclasses import FrozenInstanceError
 import json
+from dataclasses import FrozenInstanceError
 from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -23,11 +24,47 @@ def test_sql_contract_deduplicates_keeps_latest_and_pairs() -> None:
     raw = pd.DataFrame(
         [
             # p_001 tiene un reintento más reciente para agent_v2 (debe ganar is_correct=1)
-            {"run_id": 1, "prompt_id": "p_001", "task_type": "factual", "model_name": "baseline_v1", "is_correct": 1, "confidence": 0.8, "latency_ms": 400.0, "created_at": 100},
-            {"run_id": 2, "prompt_id": "p_001", "task_type": "factual", "model_name": "agent_v2", "is_correct": 0, "confidence": 0.9, "latency_ms": None, "created_at": 100},
-            {"run_id": 3, "prompt_id": "p_001", "task_type": "factual", "model_name": "agent_v2", "is_correct": 1, "confidence": 0.85, "latency_ms": 380.0, "created_at": 200},
+            {
+                "run_id": 1,
+                "prompt_id": "p_001",
+                "task_type": "factual",
+                "model_name": "baseline_v1",
+                "is_correct": 1,
+                "confidence": 0.8,
+                "latency_ms": 400.0,
+                "created_at": 100,
+            },
+            {
+                "run_id": 2,
+                "prompt_id": "p_001",
+                "task_type": "factual",
+                "model_name": "agent_v2",
+                "is_correct": 0,
+                "confidence": 0.9,
+                "latency_ms": None,
+                "created_at": 100,
+            },
+            {
+                "run_id": 3,
+                "prompt_id": "p_001",
+                "task_type": "factual",
+                "model_name": "agent_v2",
+                "is_correct": 1,
+                "confidence": 0.85,
+                "latency_ms": 380.0,
+                "created_at": 200,
+            },
             # p_002 solo tiene baseline_v1 (huérfano: debe quedar fuera del INNER JOIN)
-            {"run_id": 4, "prompt_id": "p_002", "task_type": "factual", "model_name": "baseline_v1", "is_correct": 1, "confidence": 0.7, "latency_ms": 410.0, "created_at": 100},
+            {
+                "run_id": 4,
+                "prompt_id": "p_002",
+                "task_type": "factual",
+                "model_name": "baseline_v1",
+                "is_correct": 1,
+                "confidence": 0.7,
+                "latency_ms": 410.0,
+                "created_at": 100,
+            },
         ]
     )
 
