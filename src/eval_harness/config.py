@@ -38,4 +38,3 @@ class AuditConfig:
     def from_yaml(cls, path: Path | str) -> AuditConfig:
         raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
         return cls(**raw)
-data_audit.py
