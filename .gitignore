@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos pesados y artefactos locales (viven en Drive o Kaggle, nunca en Git)
+data/raw/
+data/processed/
+artifacts/
+*.parquet
+*.duckdb
+*.db
+
+# Sistema operativo y notebooks temporales
+.DS_Store
+.ipynb_checkpoints/
